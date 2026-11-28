@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{width:1200px;height:630px;overflow:hidden;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:
+      radial-gradient(800px 500px at 80% -10%, rgba(201,162,75,0.22), transparent 55%),
+      radial-gradient(600px 400px at 0% 110%, rgba(201,162,75,0.12), transparent 55%),
+      linear-gradient(140deg,#0a0a0b 0%, #1c1710 100%);
+    position:relative;
+    display:flex;
+    align-items:center;
+    padding:0 90px;
+  }
+  body::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 34px);
+  }
+  .brand{
+    position:absolute; top:48px; left:90px;
+    display:flex; align-items:center; gap:10px;
+    z-index:2;
+  }
+  .brand .mark{
+    width:34px;height:34px;border-radius:9px;
+    background:linear-gradient(135deg,#e4c478,#c9a24b 70%);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Archivo Black',sans-serif;
+    font-size:17px;color:#0a0a0b;
+  }
+  .brand .word{ color:#fff; font-size:17px; letter-spacing:3px; font-weight:700; }
+  .brand .word b{ color:#e4c478; font-weight:900; }
+
+  .side{ position:relative; z-index:1; max-width:660px; }
+  .tag{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:rgba(201,162,75,0.16);
+    border:1px solid rgba(201,162,75,0.45);
+    color:#e4c478;
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:1.5px;
+    padding:8px 18px 8px 14px;
+    border-radius:999px;
+    text-transform:uppercase;
+    margin-bottom:26px;
+  }
+  .tag::before{ content:""; width:8px;height:8px;border-radius:50%;background:#e4c478; }
+  h1{
+    font-family:'Archivo Black',sans-serif;
+    font-size:56px;
+    color:#fff;
+    line-height:1.08;
+    text-transform:uppercase;
+    margin-bottom:20px;
+    letter-spacing:.5px;
+  }
+  h1 .accent{ color:#e4c478; }
+  p{
+    color:#c6c6c9;
+    font-size:21px;
+    line-height:1.55;
+    max-width:560px;
+  }
+  p strong{ color:#fff; font-weight:700; }
+
+  .art{
+    position:absolute;
+    right:60px;
+    top:50%;
+    transform:translateY(-50%);
+    width:380px;
+    height:380px;
+    z-index:0;
+  }
+  .ring{ position:absolute; border-radius:50%; border:2px solid rgba(201,162,75,0.35); }
+  .ring.r1{ width:380px;height:380px; right:-40px; top:-10px; }
+  .ring.r2{ width:290px;height:290px; right:10px; top:30px; border-color:rgba(201,162,75,0.2); }
+  .jar{ position:absolute; border-radius:18px; background:linear-gradient(160deg,#2c2c2f,#0e0e0f); border:1px solid rgba(255,255,255,0.08); }
+  .jar::after{ content:""; position:absolute; top:10%; left:10%; right:10%; height:28%; background:rgba(255,255,255,0.06); border-radius:10px; }
+  .jar.j1{ width:190px;height:190px; right:30px; top:60px; }
+  .jar.j2{ width:150px;height:150px; right:190px; top:140px; }
+  .jar.j3{ width:165px;height:165px; right:60px; top:200px; }
+</style>
+</head>
+<body>
+  <div class="brand">
+    <div class="mark">B</div>
+    <div class="word">BLESSED <b>CUTZ</b></div>
+  </div>
+  <div class="art">
+    <div class="ring r1"></div>
+    <div class="ring r2"></div>
+    <div class="jar j2"></div>
+    <div class="jar j3"></div>
+    <div class="jar j1"></div>
+  </div>
+  <div class="side">
+    <span class="tag">Mayorista para barberías</span>
+    <h1>ARMÁ TU COMBO<br>PERSONALIZADO<span class="accent">.</span></h1>
+    <p>Combiná <strong>polvos y ceras</strong>, línea Sin Marca o Blessed Cutz®.
+      Compra mínima 20 unidades, vos armás el surtido.</p>
+  </div>
+</body>
+</html>
