@@ -2,7 +2,11 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Armá tu Combo Personalizado — Blessed Cutz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,14 +26,16 @@
     --muted:#86868c;
     --ink-text:#141416;
   }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth; overflow-x:hidden;}
   body{
     margin:0;
     font-family:'Inter',system-ui,-apple-system,sans-serif;
     background:var(--paper);
     color:var(--ink-text);
     -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    touch-action:manipulation;
   }
   h1,h2,.brand-word{ font-family:'Archivo Black','Inter',system-ui,sans-serif; }
 
@@ -359,13 +365,60 @@
   }
   .foot-note .wa-ico{ vertical-align:-3px; margin-right:3px; }
 
-  @media (max-width:480px){
-    .top{ padding:42px 16px 52px; }
-    .top .stats{ gap:18px; }
-    .group-head{ padding:14px 16px; }
-    .item{ padding:13px 10px; gap:10px; }
-    .item .icon{ width:36px;height:36px;border-radius:9px; }
-    .total-line .t-value{ font-size:26px; }
+  @media (max-width:600px){
+    .brandbar{ padding:13px 16px; }
+    .brandbar .word{ font-size:12.5px; letter-spacing:2px; }
+
+    .top{ padding:36px 16px 46px; }
+    .top .tag{ font-size:10px; padding:6px 13px 6px 10px; margin-bottom:16px; }
+    .top h1{ font-size:clamp(26px,7.5vw,34px); margin-bottom:12px; }
+    .top p{ font-size:13.5px; line-height:1.6; }
+    .top .stats{ gap:14px; margin-top:22px; }
+    .top .stats .stat .n{ font-size:16px; }
+    .top .stats .stat .l{ font-size:9.5px; }
+
+    .wrap{ margin-top:-22px; padding:0 12px; }
+    .group{ border-radius:14px; margin-bottom:14px; }
+    .group-head{ padding:13px 14px; }
+    .group-head h2{ font-size:12.5px; letter-spacing:.6px; gap:6px; }
+    .group-head .unit-price{ font-size:12.5px; }
+
+    .item{ padding:12px 10px; gap:10px; }
+    .item .icon{ width:38px;height:38px;border-radius:9px; }
+    .item .icon svg{ width:18px;height:18px; }
+    .item .name strong{ font-size:13px; }
+    .item .name small{ font-size:11px; }
+
+    /* Bigger tap targets for thumbs */
+    .stepper button{ width:40px;height:40px; font-size:18px; }
+    .stepper .qty{ width:32px; font-size:14px; }
+
+    .summary{
+      position:sticky;
+      bottom:0;
+      left:0; right:0;
+      border-radius:18px 18px 0 0;
+      margin-left:-12px;
+      margin-right:-12px;
+      padding:4px 16px calc(16px + env(safe-area-inset-bottom)) 16px;
+      border-bottom:none;
+    }
+    .summary .accent-bar{ margin:0 -16px 14px; }
+    .summary-row .label{ font-size:11px; }
+    .summary-row .value{ font-size:13.5px; }
+    .helper{ font-size:11.5px; margin-bottom:14px; }
+    .total-line{ padding-top:13px; margin-bottom:14px; }
+    .total-line .t-value{ font-size:24px; }
+    .cta{ padding:15px; font-size:13px; min-height:50px; }
+
+    .foot-note{ font-size:11px; padding:0 4px; }
+  }
+
+  @media (max-width:360px){
+    .top h1{ font-size:24px; }
+    .top .stats{ gap:10px; }
+    .item .name strong{ font-size:12.5px; }
+    .stepper button{ width:38px;height:38px; }
   }
 
   @keyframes fadeUp{ from{ opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
